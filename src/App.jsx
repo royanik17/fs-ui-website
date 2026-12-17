@@ -30,7 +30,43 @@ function Arrow({ diagonal = false }) {
 }
 
 function Logo() {
-  return <img className="brand-logo" src="/images/logo.png" alt="The Football Salad" />;
+  return <img className="brand-logo" src="/images/football-salad-logo-wbg.png" alt="The Football Salad" />;
+}
+
+function InstagramIcon() {
+  return (
+    <svg className="instagram-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <defs>
+        <linearGradient id="instagram-gradient" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFB13D" />
+          <stop offset=".48" stopColor="#F04B75" />
+          <stop offset="1" stopColor="#8B49C8" />
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram-gradient)" />
+      <rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="white" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3" fill="none" stroke="white" strokeWidth="1.8" />
+      <circle cx="17.4" cy="6.7" r="1.1" fill="white" />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg className="youtube-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <rect x="1.5" y="4.5" width="21" height="15" rx="4" fill="#FF0033" />
+      <path d="m10 8.5 6 3.5-6 3.5v-7Z" fill="white" />
+    </svg>
+  );
+}
+
+function LocationIcon() {
+  return (
+    <svg className="location-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </svg>
+  );
 }
 
 function App() {
@@ -55,6 +91,7 @@ function App() {
         <nav id="main-navigation" className={menuOpen ? 'nav-open' : ''} aria-label="Main navigation">
           <a href="#game" onClick={closeMenu}>The game</a>
           <a href="#how-to-join" onClick={closeMenu}>How to join</a>
+          <a href="#venue" onClick={closeMenu}>Location</a>
           <a href="#questions" onClick={closeMenu}>FAQs</a>
           <a className="nav-cta" href="#register" onClick={closeMenu}>Register to play <Arrow diagonal /></a>
         </nav>
@@ -126,13 +163,47 @@ function App() {
             <h2>Sarthak<br /><span>Bose.</span></h2>
             <p className="host-role">Footballer. Creator. Show host.</p>
             <p className="host-bio">A Kolkata-based creator with a love for the game and a knack for bringing people together on the pitch.</p>
-            <a className="host-social" href="https://www.instagram.com/sarthak_bose_/" target="_blank" rel="noreferrer">Meet Sarthak on Instagram <Arrow diagonal /></a>
+            <div className="host-social-links">
+              <a className="host-social" href="https://www.instagram.com/sarthak_bose_/" target="_blank" rel="noreferrer"><InstagramIcon /> Meet Sarthak on Instagram <Arrow diagonal /></a>
+              <a className="host-social" href="https://www.youtube.com/@SarthakBose" target="_blank" rel="noopener noreferrer"><YouTubeIcon /> Watch Sarthak on YouTube <Arrow diagonal /></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="venue" className="venue-section section-pad">
+          <div className="page-wrap venue-grid">
+            <div className="venue-partners" role="group" aria-label="Show partners">
+              <div className="partner-mark">
+                <span>Powered by</span>
+                <img className="nivia-logo" src="/images/nivia-logo.png" alt="NIVIA" />
+              </div>
+              <div className="partner-mark">
+                <span>Location partner</span>
+                <img className="venue-logo" src="/images/cloud-turf-logo.png" alt="Cloud Turf & Cafe logo" />
+              </div>
+            </div>
+            <div className="venue-content">
+              <p className="eyebrow"><span className="eyebrow-index">04</span> Find the venue</p>
+              <h2>Cloud Turf<br /><span>&amp; Cafe.</span></h2>
+              <div className="venue-details">
+                <a className="venue-address" href="https://maps.google.com/?q=17th+Floor,+SLS+Tower,+GP+Block,+Sector+V,+Salt+Lake+(Bidhannagar),+Kolkata+700091" target="_blank" rel="noopener noreferrer">
+                  <LocationIcon />
+                  <span><small>Venue address</small>17th Floor, SLS Tower, GP Block, Sector V, Salt Lake (Bidhannagar), Kolkata – 700091</span>
+                  <Arrow diagonal />
+                </a>
+                <a className="venue-social" href="https://www.instagram.com/cloudturfandcafekolkata/" target="_blank" rel="noopener noreferrer">
+                  <InstagramIcon />
+                  <span><small>Follow the venue on Instagram</small><strong>@cloudturfandcafekolkata</strong></span>
+                  <Arrow diagonal />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
         <section id="questions" className="faq-section section-pad">
           <div className="page-wrap faq-grid">
-            <div className="faq-heading"><p className="eyebrow"><span className="eyebrow-index">04</span> Before you apply</p><h2>Good to<br /><span>know.</span></h2><p>Have a question that isn’t here? Send us a message on Instagram.</p><a className="host-social" href="https://www.instagram.com/sarthak_bose_/" target="_blank" rel="noreferrer">Message the team <Arrow diagonal /></a></div>
+            <div className="faq-heading"><p className="eyebrow"><span className="eyebrow-index">05</span> Before you apply</p><h2>Good to<br /><span>know.</span></h2><p>Have a question that isn’t here? Send us a message on Instagram.</p><a className="host-social" href="https://www.instagram.com/sarthak_bose_/" target="_blank" rel="noreferrer">Message the team <Arrow diagonal /></a></div>
             <div className="faq-list">
               <details><summary>Who can apply?<span>+</span></summary><p>Players aged 16 and above can apply. For applicants aged 16–17, a parent or guardian must provide their details and consent.</p></details>
               <details><summary>What should my video show?<span>+</span></summary><p>Share a short video that gives the team a feel for your football skills or personality. Add a link from YouTube, Instagram or Google Drive.</p></details>
@@ -146,7 +217,7 @@ function App() {
         <section id="register" className="register-section section-pad">
           <div className="page-wrap register-grid">
             <div className="register-intro">
-              <p className="eyebrow"><span className="eyebrow-index">05</span> Player registration</p>
+              <p className="eyebrow"><span className="eyebrow-index">06</span> Player registration</p>
               <h2>Your spot<br />starts <span>here.</span></h2>
               <p>Complete the entry form and send us your video link. Selected players will be contacted directly by the team.</p>
               <div className="register-points"><span><b>✓</b> Takes about 2 minutes</span><span><b>✓</b> Open to players 16+</span><span><b>✓</b> Video link required</span></div>
@@ -169,6 +240,11 @@ function App() {
 
       <footer className="site-footer">
         <a className="footer-brand" href="#home"><Logo /><span>Football Salad / Season 01</span></a>
+        <div className="footer-socials" role="group" aria-label="Follow the show with Sarthak Bose">
+          <span>Follow the show with Sarthak</span>
+          <a href="https://www.instagram.com/sarthak_bose_/" target="_blank" rel="noopener noreferrer" aria-label="Sarthak Bose on Instagram"><InstagramIcon /><span>Instagram</span></a>
+          <a href="https://www.youtube.com/@SarthakBose" target="_blank" rel="noopener noreferrer" aria-label="Sarthak Bose on YouTube"><YouTubeIcon /><span>YouTube</span></a>
+        </div>
         <a href="#register">Apply to play <Arrow /></a>
         <a href="#home">Back to top ↑</a>
       </footer>
