@@ -1,4 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+
+const showMedia = [
+  { src: '/images/host-action.png', alt: 'Sarthak Bose holding a football', title: 'Meet the host', caption: 'Sarthak Bose brings the energy to The Football Salad.' },
+  { src: '/images/host.png', alt: 'Sarthak Bose beside a football goal', title: 'On the pitch', caption: 'Football, personality and a challenge worth taking on.' },
+  { src: '/images/football.png', alt: 'A NIVIA football on the pitch', title: 'The challenge awaits', caption: 'Three contestants. Three rounds. Your turn to play.' },
+];
 
 const rounds = [
   {
@@ -34,16 +40,17 @@ function Logo() {
 }
 
 function InstagramIcon() {
+  const gradientId = useId();
   return (
     <svg className="instagram-icon" aria-hidden="true" viewBox="0 0 24 24">
       <defs>
-        <linearGradient id="instagram-gradient" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
           <stop stopColor="#FFB13D" />
           <stop offset=".48" stopColor="#F04B75" />
           <stop offset="1" stopColor="#8B49C8" />
         </linearGradient>
       </defs>
-      <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram-gradient)" />
+      <rect x="1" y="1" width="22" height="22" rx="6" fill={`url(#${gradientId})`} />
       <rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="white" strokeWidth="1.8" />
       <circle cx="12" cy="12" r="3" fill="none" stroke="white" strokeWidth="1.8" />
       <circle cx="17.4" cy="6.7" r="1.1" fill="white" />
@@ -71,6 +78,34 @@ function LocationIcon() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [viewer, setViewer] = useState(null);
+  const [showMobileApply, setShowMobileApply] = useState(false);
+  const viewerRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = viewerRef.current;
+    if (viewer && dialog && !dialog.open) dialog.showModal();
+  }, [viewer]);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) {
+      setShowMobileApply(true);
+      return;
+    }
+    const targets = ['hero-register', 'register', 'site-footer'].map((id) => document.getElementById(id)).filter(Boolean);
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target));
+      setShowMobileApply(visible.size === 0);
+    });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  const openViewer = (index) => setViewer({ index });
+  const moveViewer = (direction) => setViewer((current) => current && ({
+    ...current, index: (current.index + direction + showMedia.length) % showMedia.length,
+  }));
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -106,11 +141,19 @@ function App() {
             <h1>Football is<br />better when<br /><span>you’re in it.</span></h1>
             <p className="hero-copy">Bring your skills, your personality and a little bit of luck. The Football Salad is a live football challenge built for players who love to play.</p>
             <div className="hero-actions">
-              <a className="button button-lime" href="#register">Apply to play <Arrow /></a>
-              <a className="hero-secondary" href="#game">See how the game works <span>↓</span></a>
+              <a id="hero-register" className="button button-lime" href="#register">Register to play <Arrow /></a>
             </div>
+            <a className="hero-social" href="https://www.instagram.com/thefootball_saladshow" target="_blank" rel="noopener noreferrer"><InstagramIcon /> @thefootball_saladshow <Arrow diagonal /></a>
           </div>
           <div className="hero-bottom page-wrap"><span>Open to players aged 16+</span><span>3 contestants / episode</span><span className="hero-scroll">Scroll to explore ↓</span></div>
+        </section>
+
+        <section className="event-strip" aria-label="Event details">
+          <div className="page-wrap event-grid">
+            <div><span>Venue</span><a href="#venue">Cloud Turf &amp; Cafe, Kolkata <Arrow diagonal /></a></div>
+            <div><span>Event date</span><strong>To be announced</strong></div>
+            <div><span>Registration deadline</span><strong>To be announced</strong></div>
+          </div>
         </section>
 
         <section id="game" className="game-section section-pad">
@@ -170,6 +213,21 @@ function App() {
           </div>
         </section>
 
+        <section id="gallery" className="gallery-section section-pad">
+          <div className="page-wrap">
+            <div className="section-topline"><p className="eyebrow"><span className="eyebrow-index">04</span> Show gallery</p><span className="topline-note">Promotional photos</span></div>
+            <div className="gallery-heading"><h2>Inside the<br /><span>show.</span></h2><p>Explore the host and the football behind The Football Salad.</p></div>
+            <div className="gallery-grid">
+              {showMedia.map((item, index) => (
+                <button className="gallery-card" type="button" key={item.src} onClick={() => openViewer(index)}>
+                  <img src={item.src} alt="" loading="lazy" />
+                  <span><strong>{item.title}</strong><Arrow diagonal /></span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="venue" className="venue-section section-pad">
           <div className="page-wrap venue-grid">
             <div className="venue-partners" role="group" aria-label="Show partners">
@@ -183,7 +241,7 @@ function App() {
               </div>
             </div>
             <div className="venue-content">
-              <p className="eyebrow"><span className="eyebrow-index">04</span> Find the venue</p>
+              <p className="eyebrow"><span className="eyebrow-index">05</span> Find the venue</p>
               <h2>Cloud Turf<br /><span>&amp; Cafe.</span></h2>
               <div className="venue-details">
                 <a className="venue-address" href="https://maps.google.com/?q=17th+Floor,+SLS+Tower,+GP+Block,+Sector+V,+Salt+Lake+(Bidhannagar),+Kolkata+700091" target="_blank" rel="noopener noreferrer">
@@ -203,7 +261,7 @@ function App() {
 
         <section id="questions" className="faq-section section-pad">
           <div className="page-wrap faq-grid">
-            <div className="faq-heading"><p className="eyebrow"><span className="eyebrow-index">05</span> Before you apply</p><h2>Good to<br /><span>know.</span></h2><p>Have a question that isn’t here? Send us a message on Instagram.</p><a className="host-social" href="https://www.instagram.com/sarthak_bose_/" target="_blank" rel="noreferrer">Message the team <Arrow diagonal /></a></div>
+            <div className="faq-heading"><p className="eyebrow"><span className="eyebrow-index">06</span> Before you apply</p><h2>Good to<br /><span>know.</span></h2><p>Have a question that isn’t here? Send us a message on Instagram.</p><a className="host-social" href="https://www.instagram.com/thefootball_saladshow" target="_blank" rel="noopener noreferrer">Message the team <Arrow diagonal /></a></div>
             <div className="faq-list">
               <details><summary>Who can apply?<span>+</span></summary><p>Players aged 16 and above can apply. For applicants aged 16–17, a parent or guardian must provide their details and consent.</p></details>
               <details><summary>What should my video show?<span>+</span></summary><p>Share a short video that gives the team a feel for your football skills or personality. Add a link from YouTube, Instagram or Google Drive.</p></details>
@@ -217,7 +275,7 @@ function App() {
         <section id="register" className="register-section section-pad">
           <div className="page-wrap register-grid">
             <div className="register-intro">
-              <p className="eyebrow"><span className="eyebrow-index">06</span> Player registration</p>
+              <p className="eyebrow"><span className="eyebrow-index">07</span> Player registration</p>
               <h2>Your spot<br />starts <span>here.</span></h2>
               <p>Complete the entry form and send us your video link. Selected players will be contacted directly by the team.</p>
               <div className="register-points"><span><b>✓</b> Takes about 2 minutes</span><span><b>✓</b> Open to players 16+</span><span><b>✓</b> Video link required</span></div>
@@ -238,12 +296,49 @@ function App() {
         </section>
       </main>
 
-      <footer className="site-footer">
+      <dialog
+        ref={viewerRef}
+        className="media-dialog"
+        aria-labelledby="viewer-title"
+        onClose={() => setViewer(null)}
+        onClick={(event) => { if (event.target === event.currentTarget) viewerRef.current?.close(); }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            moveViewer(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }}
+      >
+        {viewer && (
+          <div className="viewer-panel">
+            <div className="viewer-header">
+              <span>Show gallery</span>
+              <button type="button" className="viewer-close" onClick={() => viewerRef.current?.close()} aria-label="Close viewer">×</button>
+            </div>
+            <div className="viewer-stage">
+              <img key={showMedia[viewer.index].src} src={showMedia[viewer.index].src} alt={showMedia[viewer.index].alt} />
+            </div>
+            <div className="viewer-caption" aria-live="polite">
+              <p className="eyebrow">{String(viewer.index + 1).padStart(2, '0')} / {String(showMedia.length).padStart(2, '0')}</p>
+              <h2 id="viewer-title">{showMedia[viewer.index].title}</h2>
+              <p>{showMedia[viewer.index].caption}</p>
+            </div>
+            <div className="viewer-controls">
+              <button type="button" onClick={() => moveViewer(-1)} aria-label="Previous image">← Previous</button>
+              <button type="button" onClick={() => moveViewer(1)} aria-label="Next image">Next →</button>
+            </div>
+          </div>
+        )}
+      </dialog>
+
+      {showMobileApply && <a className="mobile-apply button button-lime" href="#register">Register to play <Arrow /></a>}
+
+      <footer id="site-footer" className="site-footer">
         <a className="footer-brand" href="#home"><Logo /><span>Football Salad / Season 01</span></a>
-        <div className="footer-socials" role="group" aria-label="Follow the show with Sarthak Bose">
-          <span>Follow the show with Sarthak</span>
-          <a href="https://www.instagram.com/sarthak_bose_/" target="_blank" rel="noopener noreferrer" aria-label="Sarthak Bose on Instagram"><InstagramIcon /><span>Instagram</span></a>
-          <a href="https://www.youtube.com/@SarthakBose" target="_blank" rel="noopener noreferrer" aria-label="Sarthak Bose on YouTube"><YouTubeIcon /><span>YouTube</span></a>
+        <div className="footer-socials" role="group" aria-label="Football Salad social media">
+          <span>Follow Football Salad</span>
+          <a href="https://www.instagram.com/thefootball_saladshow" target="_blank" rel="noopener noreferrer"><InstagramIcon /><span>@thefootball_saladshow</span></a>
+          <a href="https://www.youtube.com/@SarthakBose" target="_blank" rel="noopener noreferrer" aria-label="Sarthak Bose on YouTube"><YouTubeIcon /><span>Sarthak on YouTube</span></a>
         </div>
         <a href="#register">Apply to play <Arrow /></a>
         <a href="#home">Back to top ↑</a>
